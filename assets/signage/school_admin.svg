@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+  <rect x="0" y="0" width="420" height="297" fill="#0B2545"/>
+  <rect x="13" y="13" width="394" height="271" fill="#FFFFFF"/>
+  <text x="22" y="30" font-family="Helvetica,Arial" font-weight="700" font-size="9" fill="#0B2545">SCHOOL</text>
+  
+        <text x="210" y="170" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="42" fill="#0B2545">ADMINISTRATION</text>
+        <line x1="40" y1="150" x2="380" y2="150" stroke="#0B2545" stroke-width="1"/>
+        <text x="210" y="128" text-anchor="middle" font-family="Helvetica,Arial" font-size="20" fill="#0B0B0B">UBUKALAMBULI</text>
+        <text x="210" y="104" text-anchor="middle" font-family="Helvetica,Arial" font-size="20" fill="#0B0B0B">ADMINISITILASHONI</text>
+        
+  <rect x="13" y="274" width="394" height="10" fill="#0B2545"/>
+  <text x="22" y="280.5" font-family="Helvetica,Arial" font-weight="700" font-size="5" fill="#FFFFFF">Designed by Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com  |  Kabwe, Zambia</text>
+</svg>

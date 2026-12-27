@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420mm" height="297mm" viewBox="0 0 420 297">
+  <rect x="0" y="0" width="420" height="297" fill="#C8302E"/>
+  <rect x="13" y="13" width="394" height="271" fill="#FFFFFF"/>
+  <text x="22" y="30" font-family="Helvetica,Arial" font-weight="700" font-size="9" fill="#C8302E">CLINIC</text>
+  
+        <text x="210" y="170" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="42" fill="#C8302E">MATERNITY</text>
+        <line x1="40" y1="150" x2="380" y2="150" stroke="#C8302E" stroke-width="1"/>
+        <text x="210" y="128" text-anchor="middle" font-family="Helvetica,Arial" font-size="20" fill="#0B0B0B">ABACITI ABAKUBELEKA</text>
+        <text x="210" y="104" text-anchor="middle" font-family="Helvetica,Arial" font-size="20" fill="#0B0B0B">AMAYI AKUBADWA</text>
+        
+  <rect x="13" y="274" width="394" height="10" fill="#C8302E"/>
+  <text x="22" y="280.5" font-family="Helvetica,Arial" font-weight="700" font-size="5" fill="#FFFFFF">Designed by Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com  |  Kabwe, Zambia</text>
+</svg>

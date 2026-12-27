@@ -1,10 +1,10 @@
 # ============================================================
-# CivicDesign ZM - Student ID Card Generator (v4)
+# CivicDesign ZM - Student ID Card Generator (v4.1)
 # Author: Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com
-# v4 adds:
-#   - NRC column support (shown under Student ID on front)
-#   - tighter vertical rhythm to fit NRC + Year + Valid until + QR
-#   - keeps v3 fixes (no QR overlap, credit strip fits, no back outline)
+# v4.1 changes:
+#   - header band 10.5 mm so name has clear air below amber rule
+#   - QR shrunk to 9.5 mm and nudged lower for breathing room
+#   - name placed at y + 37.5 mm; fields re-balanced
 # Run from repo root:  python automation/scripts/generate_idcards.py
 # ============================================================
 
@@ -78,27 +78,29 @@ def qr_reader(text):
 
 def field(c, x, y, label, value, value_color=black, value_font="Helvetica-Bold", value_size=8):
     c.setFillColor(GREY)
-    c.setFont("Helvetica", 5.8)
+    c.setFont("Helvetica", 5.5)
     c.drawString(x, y, label)
     c.setFillColor(value_color)
     c.setFont(value_font, value_size)
-    c.drawString(x, y - 3.4 * mm, value)
+    c.drawString(x, y - 3.2 * mm, value)
 
 
 def draw_front(c, x, y, row):
     # Base
     c.setFillColor(white)
     c.roundRect(x, y, CARD_W, CARD_H, 3 * mm, stroke=1, fill=1)
-    # Header
+
+    # Header band (slightly shorter for breathing room)
+    HEADER_H = 10.5 * mm
     c.setFillColor(NAVY)
-    c.rect(x, y + CARD_H - 12 * mm, CARD_W, 12 * mm, stroke=0, fill=1)
+    c.rect(x, y + CARD_H - HEADER_H, CARD_W, HEADER_H, stroke=0, fill=1)
     c.setFillColor(AMBER)
-    c.rect(x, y + CARD_H - 12.8 * mm, CARD_W, 0.8 * mm, stroke=0, fill=1)
+    c.rect(x, y + CARD_H - HEADER_H - 0.8 * mm, CARD_W, 0.8 * mm, stroke=0, fill=1)
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 9)
-    c.drawString(x + 4 * mm, y + CARD_H - 8 * mm, "MULUNGUSHI UNIVERSITY")
-    c.setFont("Helvetica", 6.5)
-    c.drawString(x + 4 * mm, y + CARD_H - 11 * mm, "Student Identity Card")
+    c.setFont("Helvetica-Bold", 8.5)
+    c.drawString(x + 4 * mm, y + CARD_H - 6.5 * mm, "MULUNGUSHI UNIVERSITY")
+    c.setFont("Helvetica", 6)
+    c.drawString(x + 4 * mm, y + CARD_H - 9.4 * mm, "Student Identity Card")
 
     # Photo (right)
     pw, ph = 22 * mm, 28 * mm
@@ -109,25 +111,26 @@ def draw_front(c, x, y, row):
     c.setLineWidth(0.6)
     c.rect(px, py, pw, ph, stroke=1, fill=0)
 
-    # Left column
+    # Name — clear air below amber rule
     c.setFillColor(NAVY)
-    c.setFont("Helvetica-Bold", 10)
-    c.drawString(x + 4 * mm, y + 39.5 * mm, (row.get("full_name", "") or "")[:24])
+    c.setFont("Helvetica-Bold", 9.5)
+    c.drawString(x + 4 * mm, y + 37.5 * mm, (row.get("full_name", "") or "")[:24])
 
+    # Left column, tighter rhythm
     lx = x + 4 * mm
-    field(c, lx, y + 35.5 * mm, "STUDENT ID", row.get("student_id", ""), value_size=8.5)
-    field(c, lx, y + 28.5 * mm, "NRC",          row.get("nrc", "") or "-", value_size=8)
-    field(c, lx, y + 22.0 * mm, "PROGRAM",      (row.get("program", "") or "")[:22],
+    field(c, lx, y + 33.5 * mm, "STUDENT ID", row.get("student_id", ""), value_size=8.5)
+    field(c, lx, y + 26.5 * mm, "NRC",        row.get("nrc", "") or "-", value_size=8)
+    field(c, lx, y + 20.0 * mm, "PROGRAM",    (row.get("program", "") or "")[:22],
           value_font="Helvetica", value_size=7.5)
 
     # Year + valid-until side by side
-    field(c, x + 4 * mm,  y + 15.5 * mm, "YEAR", str(row.get("year", "")), value_size=8)
-    field(c, x + 22 * mm, y + 15.5 * mm, "VALID UNTIL", str(row.get("valid_until", "")),
-          value_color=AMBER, value_size=8)
+    field(c, x + 4 * mm,  y + 14.0 * mm, "YEAR",        str(row.get("year", "")), value_size=7.5)
+    field(c, x + 22 * mm, y + 14.0 * mm, "VALID UNTIL", str(row.get("valid_until", "")),
+          value_color=AMBER, value_size=7.5)
 
-    # QR bottom-left, below all fields
+    # QR bottom-left, 9.5 mm with air above
     qr_text = f"MU-ID:{row.get('student_id','')}|{row.get('full_name','')}"
-    c.drawImage(qr_reader(qr_text), x + 4 * mm, y + 3 * mm, 11 * mm, 11 * mm)
+    c.drawImage(qr_reader(qr_text), x + 4 * mm, y + 2.2 * mm, 9.5 * mm, 9.5 * mm)
 
 
 def draw_back(c, x, y, row):
