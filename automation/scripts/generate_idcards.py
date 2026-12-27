@@ -1,8 +1,11 @@
 # ============================================================
-# CivicDesign ZM - Student ID Card Generator (v2)
+# CivicDesign ZM - Student ID Card Generator (v3)
 # Author: Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com
-# A4 sheets, CR80 (85.6 x 54 mm) cards, front + back, QR code,
-# real student photos with safe fallback, designer credit strip.
+# Fixes vs v2:
+#   - QR no longer overlaps "Year" / "Valid until" fields
+#   - Credit strip text fits inside 85.6mm (no clipping)
+#   - Back card outline artifact removed (stroke only on front)
+#   - All left-column fields repositioned cleanly
 # Run from repo root:  python automation/scripts/generate_idcards.py
 # ============================================================
 
@@ -38,12 +41,11 @@ COLS = 2
 ROWS = 4
 MARGIN = 10 * mm
 
-# ---------- Designer credit ----------
-CREDIT = "Designed by Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com  |  Kabwe, Zambia"
+# ---------- Designer credit (shorter so it fits CR80) ----------
+CREDIT = "Designed by Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com"
 
 # ---------- Helpers ----------
 def resolve_photo(path):
-    """Return PIL Image or None. Tries row path, then fallback."""
     for p in (path, FALLBACK_PHOTO):
         if not p:
             continue
@@ -77,6 +79,7 @@ def qr_reader(text):
     return ImageReader(qr.make_image(fill_color="black", back_color="white").convert("RGB"))
 
 def draw_front(c, x, y, row):
+    # Card base (stroke only on front — removes back-card artifact)
     c.setFillColor(white)
     c.roundRect(x, y, CARD_W, CARD_H, 3 * mm, stroke=1, fill=1)
     # Header band
@@ -89,50 +92,54 @@ def draw_front(c, x, y, row):
     c.drawString(x + 4 * mm, y + CARD_H - 8 * mm, "MULUNGUSHI UNIVERSITY")
     c.setFont("Helvetica", 6.5)
     c.drawString(x + 4 * mm, y + CARD_H - 11 * mm, "Student Identity Card")
-    # Photo
+
+    # Photo (right side)
     pw, ph = 22 * mm, 28 * mm
     px = x + CARD_W - pw - 4 * mm
-    py = y + 6 * mm
+    py = y + 8 * mm
     img = resolve_photo(row.get("photo_path", ""))
     draw_photo(c, img, px, py, pw, ph)
     c.setStrokeColor(NAVY)
     c.setLineWidth(0.6)
     c.rect(px, py, pw, ph, stroke=1, fill=0)
-    # Details
+
+    # ---- Left column: fields stacked cleanly, QR below ----
+    # Name
     c.setFillColor(NAVY)
-    c.setFont("Helvetica-Bold", 9.5)
-    c.drawString(x + 4 * mm, y + 38 * mm, (row.get("full_name", "") or "")[:28])
+    c.setFont("Helvetica-Bold", 10)
+    c.drawString(x + 4 * mm, y + 39 * mm, (row.get("full_name", "") or "")[:24])
+    # Student ID
     c.setFillColor(GREY)
-    c.setFont("Helvetica", 6.5)
-    c.drawString(x + 4 * mm, y + 34 * mm, "Student ID")
+    c.setFont("Helvetica", 6)
+    c.drawString(x + 4 * mm, y + 35 * mm, "STUDENT ID")
     c.setFillColor(black)
     c.setFont("Helvetica-Bold", 8.5)
-    c.drawString(x + 4 * mm, y + 30 * mm, row.get("student_id", ""))
+    c.drawString(x + 4 * mm, y + 31.5 * mm, row.get("student_id", ""))
+    # Program
     c.setFillColor(GREY)
-    c.setFont("Helvetica", 6.5)
-    c.drawString(x + 4 * mm, y + 26 * mm, "Program")
+    c.setFont("Helvetica", 6)
+    c.drawString(x + 4 * mm, y + 27.5 * mm, "PROGRAM")
     c.setFillColor(black)
     c.setFont("Helvetica", 8)
-    c.drawString(x + 4 * mm, y + 22 * mm, (row.get("program", "") or "")[:28])
+    c.drawString(x + 4 * mm, y + 24 * mm, (row.get("program", "") or "")[:24])
+    # Year + Valid until (side by side)
     c.setFillColor(GREY)
-    c.setFont("Helvetica", 6.5)
-    c.drawString(x + 4 * mm, y + 18 * mm, "Year")
+    c.setFont("Helvetica", 6)
+    c.drawString(x + 4 * mm, y + 20 * mm, "YEAR")
+    c.drawString(x + 22 * mm, y + 20 * mm, "VALID UNTIL")
     c.setFillColor(black)
-    c.setFont("Helvetica", 8)
-    c.drawString(x + 4 * mm, y + 14 * mm, str(row.get("year", "")))
-    c.setFillColor(GREY)
-    c.setFont("Helvetica", 6.5)
-    c.drawString(x + 4 * mm, y + 10 * mm, "Valid until")
-    c.setFillColor(AMBER)
     c.setFont("Helvetica-Bold", 8)
-    c.drawString(x + 4 * mm, y + 6 * mm, str(row.get("valid_until", "")))
-    # QR
+    c.drawString(x + 4 * mm, y + 16.5 * mm, str(row.get("year", "")))
+    c.setFillColor(AMBER)
+    c.drawString(x + 22 * mm, y + 16.5 * mm, str(row.get("valid_until", "")))
+
+    # QR (bottom-left, BELOW all fields)
     qr_text = f"MU-ID:{row.get('student_id','')}|{row.get('full_name','')}"
-    c.drawImage(qr_reader(qr_text), x + 4 * mm, y + 2.5 * mm, 14 * mm, 14 * mm)
+    c.drawImage(qr_reader(qr_text), x + 4 * mm, y + 3 * mm, 12 * mm, 12 * mm)
 
 def draw_back(c, x, y, row):
     c.setFillColor(LIGHT)
-    c.roundRect(x, y, CARD_W, CARD_H, 3 * mm, stroke=1, fill=1)
+    c.roundRect(x, y, CARD_W, CARD_H, 3 * mm, stroke=0, fill=1)  # no stroke → no artifact
     c.setFillColor(NAVY)
     c.rect(x, y + CARD_H - 9 * mm, CARD_W, 9 * mm, stroke=0, fill=1)
     c.setFillColor(white)
@@ -160,11 +167,11 @@ def draw_back(c, x, y, row):
     c.drawString(x + 4 * mm, y + 11.5 * mm, "Registrar")
     c.line(x + 40 * mm, y + 14 * mm, x + 68 * mm, y + 14 * mm)
     c.drawString(x + 40 * mm, y + 11.5 * mm, "Date issued")
-    # Designer credit strip
+    # Designer credit strip (fits in 85.6mm)
     c.setFillColor(NAVY)
     c.rect(x, y, CARD_W, 6 * mm, stroke=0, fill=1)
     c.setFillColor(AMBER)
-    c.setFont("Helvetica-Bold", 5.6)
+    c.setFont("Helvetica-Bold", 5.2)
     c.drawCentredString(x + CARD_W / 2, y + 2.2 * mm, CREDIT)
 
 def load_rows():
