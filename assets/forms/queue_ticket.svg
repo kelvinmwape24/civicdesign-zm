@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80mm" height="60mm" viewBox="0 0 80 60">
+  <rect x="0" y="0" width="80" height="60" fill="#FFFFFF" stroke="#64748B" stroke-width="0.3" stroke-dasharray="1,2"/>
+  <rect x="0" y="0" width="80" height="12" fill="#0B2545"/>
+  <rect x="0" y="12" width="80" height="0.6" fill="#F4A300"/>
+  <text x="4" y="6" font-family="Helvetica,Arial" font-weight="700" font-size="3.2" fill="#FFFFFF">QUEUE TICKET</text>
+  <text x="4" y="10" font-family="Helvetica,Arial" font-size="2.2" fill="#FFFFFF">Tikiti ya Mzere</text>
+  <text x="40" y="40" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="16" fill="#F4A300">A-101</text>
+  <rect x="0" y="55" width="80" height="5" fill="#0B2545"/>
+  <text x="40" y="57.5" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="1.7" fill="#F4A300">Designed by Kelvin Mwape | 0772 662 225 | mwapekelvin18@gmail.com</text>
+</svg>

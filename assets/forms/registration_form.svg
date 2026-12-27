@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <rect x="0" y="0" width="210" height="297" fill="#FFFFFF"/>
+  <rect x="0" y="0" width="210" height="30" fill="#0B2545"/>
+  <rect x="0" y="30" width="210" height="1" fill="#F4A300"/>
+  <text x="15" y="18" font-family="Helvetica,Arial" font-weight="700" font-size="7" fill="#FFFFFF">REGISTRATION FORM</text>
+  <text x="15" y="24" font-family="Helvetica,Arial" font-size="3.2" fill="#FFFFFF">Fomu ya Kulembesha  |  Fomu ya Kulembetsa</text>
+  <text x="15" y="50" font-family="Helvetica,Arial" font-weight="700" font-size="4.5" fill="#0B2545">SECTION A — PERSONAL DETAILS</text>
+  <line x1="15" y1="52" x2="195" y2="52" stroke="#0B2545" stroke-width="0.4"/>
+  <text x="15" y="62" font-family="Helvetica,Arial" font-size="3.2" fill="#334155">Full Name  /  Ishina Lyonse  /  Dzina Lonse</text>
+  <line x1="15" y1="64" x2="195" y2="64" stroke="#64748B" stroke-width="0.25" stroke-dasharray="1,2"/>
+  <rect x="15" y="277" width="180" height="5" fill="#0B2545"/>
+  <text x="105" y="280" text-anchor="middle" font-family="Helvetica,Arial" font-weight="700" font-size="2.2" fill="#F4A300">Designed by Kelvin Mwape  |  0772 662 225  |  mwapekelvin18@gmail.com  |  Kabwe, Zambia</text>
+</svg>
